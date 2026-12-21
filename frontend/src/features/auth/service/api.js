@@ -1,12 +1,7 @@
-import axios from "axios";
-
-const api = axios.create({
-  baseURL: `${import.meta.env.VITE_API_BASE_URL}/api/auth`,
-  withCredentials: true,
-});
+import apiClient from "../../../lib/apiClient";
 
 const register = async (name, email, password) => {
-  const response = await api.post("/register", {
+  const response = await apiClient.post("/auth/register", {
     name,
     email,
     password,
@@ -16,7 +11,7 @@ const register = async (name, email, password) => {
 };
 
 const login = async (email, password) => {
-  const response = await api.post("/login", {
+  const response = await apiClient.post("/auth/login", {
     email,
     password,
   });
@@ -25,19 +20,19 @@ const login = async (email, password) => {
 };
 
 const logout = async () => {
-  const response = await api.get("/logout");
+  const response = await apiClient.get("/auth/logout");
   return response.data;
 };
 
 const genAccessToken = async (refreshToken) => {
-  const response = await api.post("/refresh", {
+  const response = await apiClient.post("/auth/refresh", {
     refreshToken,
   });
   return response.data;
 };
 
 const getMe = async () => {
-  const response = await api.get("/get-me");
+  const response = await apiClient.get("/auth/get-me");
   return response.data;
 };
 

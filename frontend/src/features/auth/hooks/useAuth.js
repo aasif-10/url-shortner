@@ -11,6 +11,7 @@ export const useAuth = () => {
       try {
         setAuthIsLoading(true);
         const data = await register(name, email, password);
+        localStorage.setItem("refreshToken", data.refreshToken);
         setUser(data.user);
         setAuthIsLoading(false);
       } catch (error) {
@@ -27,6 +28,7 @@ export const useAuth = () => {
       try {
         setAuthIsLoading(true);
         const data = await login(email, password);
+        localStorage.setItem("refreshToken", data.refreshToken);
         setUser(data.user);
         setAuthIsLoading(false);
       } catch (error) {
@@ -43,12 +45,12 @@ export const useAuth = () => {
     try {
       setAuthIsLoading(true);
       await logout();
-      setUser(null);
-      setAuthIsLoading(false);
     } catch (error) {
       console.error("Logout failed: ", error);
       throw error;
     } finally {
+      localStorage.removeItem("refreshToken");
+      setUser(null);
       setAuthIsLoading(false);
     }
   }, [setAuthIsLoading, setUser]);

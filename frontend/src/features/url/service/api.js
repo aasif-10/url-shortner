@@ -1,37 +1,31 @@
-import axios from "axios";
-
-const api = axios.create({
-  baseURL: `${import.meta.env.VITE_API_BASE_URL}/api/urls`,
-  timeout: 5000,
-  withCredentials: true,
-});
+import apiClient from "../../../lib/apiClient";
 
 const createShortUrl = async (url) => {
-  const response = await api.post("/create", {
+  const response = await apiClient.post("/urls/create", {
     url,
   });
   return response.data.createdUrl;
 };
 
 const createShortUrlWithSlug = async (url, slug) => {
-  const response = await api.post(`/create/${slug}`, {
+  const response = await apiClient.post(`/urls/create/${slug}`, {
     url,
   });
   return response.data.createdUrl;
 };
 
 const getUrls = async () => {
-  const response = await api.get("/");
+  const response = await apiClient.get("/urls/");
   return response.data.urls;
 };
 
 const getStats = async () => {
-  const response = await api.get("/stats");
+  const response = await apiClient.get("/urls/stats");
   return response.data;
 };
 
 const deleteUrl = async (id) => {
-  const response = await api.delete(`/${id}`);
+  const response = await apiClient.delete(`/urls/${id}`);
   return response.data;
 };
 

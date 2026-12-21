@@ -146,7 +146,13 @@ router.post("/refresh", async (req, res) => {
     throw new AppError("Refresh token is required", 400);
   }
 
-  const decoded = jwt.verify(refreshToken, cfg.JWT_SECRET);
+  let decoded;
+  try {
+    decoded = jwt.verify(refreshToken, cfg.JWT_SECRET);
+  } catch (err) {
+    throw new AppError("Invalid refresh token", 401);
+  }
+
   const userId = decoded.userId;
 
   const user = await prisma.user.findUnique({
@@ -164,7 +170,7 @@ router.post("/refresh", async (req, res) => {
   const accessToken = jwt.sign({ userId: userId }, cfg.JWT_SECRET, {
     expiresIn: "5m",
   });
-  res.cookie("accessToken", accessToken);
+  res.cookie("accessToken", accessToken, cookieOptions);
   res.status(200).json({ message: "Access token refreshed successfully" });
 });
 
