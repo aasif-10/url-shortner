@@ -24,7 +24,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(cors({ origin: true, credentials: true }));
 
-app.use("/healthz", heatlhzRoute);
+app.use("/health", heatlhzRoute);
 app.use("/api/urls", urlRoute);
 app.use("/api/auth", authRoute);
 
